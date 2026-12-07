@@ -79,10 +79,8 @@ sha256sum Datakit-7.0.0-RC1.tar.gz
 2. The plug-in development scaffolding is provided to help developers quickly build plug-ins compatible with the platform. Developers can build business logic on top of this scaffolding. The dependency versions in the scaffolding have been verified for optimal compatibility; therefore, it is highly recommended that you do not modify these versions.
 
 ## Compiling the Code
-1. Ensure Java 17+, Maven 3.9.0+, and Node.js v18+ (including npm) are installed, and that Maven and Node.js mirrors and registries are properly configured.
-2. Locally compile and install the SpringBrick component from: https://gitcode.com/wang4721/springboot-plugin-framework-parent.git
-3. Download the DataKit code and execute `sh build.sh`.
-4. Compiled artifacts will be located in the `output` directory.
+
+[openGauss-workbench Development Guide](./openGauss-workbench开发指南.md)
 
 ## Installation Procedure
 1. Decompress the installation package.
