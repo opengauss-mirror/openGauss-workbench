@@ -652,21 +652,13 @@ CREATE OR REPLACE FUNCTION init_migration_data_fuc() RETURNS integer AS 'BEGIN
         INSERT INTO "public"."tb_migration_task_init_global_param" ("id", "param_key", "param_value", "param_desc")
         VALUES (1, ''sink.query-dop'', ''8'', ''sink端数据库并行查询会话配置'');
         INSERT INTO "public"."tb_migration_task_init_global_param" ("id", "param_key", "param_value", "param_desc")
-        VALUES (2, ''sink.minIdle'', ''10'', ''默认最小连接数量'');
-        INSERT INTO "public"."tb_migration_task_init_global_param" ("id", "param_key", "param_value", "param_desc")
         VALUES (3, ''sink.maxActive'', ''20'', ''默认激活数据库连接数量'');
-        INSERT INTO "public"."tb_migration_task_init_global_param" ("id", "param_key", "param_value", "param_desc")
-        VALUES (4, ''sink.initialSize'', ''5'', ''初始化连接池大小'');
         INSERT INTO "public"."tb_migration_task_init_global_param" ("id", "param_key", "param_value", "param_desc")
         VALUES (5, ''sink.debezium-time-period'', ''1'', ''Debezium增量校验时间段：24*60单位：分钟，即每隔1分钟增量校验一次'');
         INSERT INTO "public"."tb_migration_task_init_global_param" ("id", "param_key", "param_value", "param_desc")
         VALUES (7, ''source.query-dop'', ''8'', ''source端数据库并行查询会话配置'');
         INSERT INTO "public"."tb_migration_task_init_global_param" ("id", "param_key", "param_value", "param_desc")
-        VALUES (8, ''source.minIdle'', ''10'', ''默认最小连接数量'');
-        INSERT INTO "public"."tb_migration_task_init_global_param" ("id", "param_key", "param_value", "param_desc")
         VALUES (9, ''source.maxActive'', ''20'', ''默认激活数据库连接数量'');
-        INSERT INTO "public"."tb_migration_task_init_global_param" ("id", "param_key", "param_value", "param_desc")
-        VALUES (10, ''source.initialSize'', ''5'', ''默认初始连接池大小'');
         INSERT INTO "public"."tb_migration_task_init_global_param" ("id", "param_key", "param_value", "param_desc")
         VALUES (12, ''source.debezium-num-period'', ''1000'', ''Debezium增量校验数量的阈值，默认值为1000，应大于100'');
         INSERT INTO "public"."tb_migration_task_init_global_param" ("id", "param_key", "param_value", "param_desc")
@@ -925,6 +917,10 @@ SELECT add_migration_task_init_global_param_field_func();
 
 DROP FUNCTION add_migration_task_init_global_param_field_func;
 
+DELETE FROM "public"."tb_migration_task_init_global_param" WHERE "id" = 2;
+DELETE FROM "public"."tb_migration_task_init_global_param" WHERE "id" = 4;
+DELETE FROM "public"."tb_migration_task_init_global_param" WHERE "id" = 8;
+DELETE FROM "public"."tb_migration_task_init_global_param" WHERE "id" = 10;
 DELETE FROM "public"."tb_migration_task_init_global_param" WHERE "id" = 15;
 DELETE FROM "public"."tb_migration_task_init_global_param" WHERE "id" = 16;
 DELETE FROM "public"."tb_migration_task_init_global_param" WHERE "id" = 17;
@@ -952,19 +948,9 @@ SET "param_key" = 'sink.query-dop', "param_value" = '8', "param_desc" = 'sink端
 WHERE "id" = 1;
 
 UPDATE "public"."tb_migration_task_init_global_param"
-SET "param_key" = 'sink.minIdle', "param_value" = '10', "param_desc" = '默认最小连接数量',
-    "param_type" = 2, "param_extends" = NULL, "param_rules" = '[5,10]'
-WHERE "id" = 2;
-
-UPDATE "public"."tb_migration_task_init_global_param"
 SET "param_key" = 'sink.maxActive', "param_value" = '20', "param_desc" = '默认激活数据库连接数量',
     "param_type" = 2, "param_extends" = NULL, "param_rules" = '[10,300]'
 WHERE "id" = 3;
-
-UPDATE "public"."tb_migration_task_init_global_param"
-SET "param_key"     = 'sink.initialSize', "param_value"   = '5', "param_desc"    = '初始化连接池大小',
-    "param_type"    = 2, "param_extends" = NULL, "param_rules" = '[5,10]'
-WHERE "id" = 4;
 
 UPDATE "public"."tb_migration_task_init_global_param"
 SET "param_key"     = 'sink.debezium-time-period', "param_value"   = '1', "param_desc"    = 'Debezium增量校验时间段：24*60单位：分钟，即每隔1分钟增量校验一次',
@@ -982,19 +968,9 @@ SET "param_key"     = 'source.query-dop', "param_value"   = '8', "param_desc"   
 WHERE "id" = 7;
 
 UPDATE "public"."tb_migration_task_init_global_param"
-SET "param_key"     = 'source.minIdle', "param_value"   = '10', "param_desc"    = '默认最小连接数量',
-    "param_type"    = 2, "param_extends" = NULL, "param_rules" = '[5,10]'
-WHERE "id" = 8;
-
-UPDATE "public"."tb_migration_task_init_global_param"
 SET "param_key"     = 'source.maxActive', "param_value"   = '20', "param_desc"    = '默认激活数据库连接数量',
     "param_type"    = 2, "param_extends" = NULL, "param_rules" = '[10,300]'
 WHERE "id" = 9;
-
-UPDATE "public"."tb_migration_task_init_global_param"
-SET "param_key"     = 'source.initialSize', "param_value"   = '5', "param_desc"    = '默认初始连接池大小',
-    "param_type"    = 2, "param_extends" = NULL, "param_rules" = '[5,10]'
-WHERE "id" = 10;
 
 UPDATE "public"."tb_migration_task_init_global_param"
 SET "param_key"     = 'source.debezium-time-period', "param_value"   = '1',
@@ -1318,38 +1294,6 @@ COMMENT ON COLUMN "public"."tb_transcribe_replay_param"."id" IS '参数表主键
 COMMENT ON COLUMN "public"."tb_transcribe_replay_param"."fail_sql_id" IS '关联的失败SQL记录ID';
 COMMENT ON COLUMN "public"."tb_transcribe_replay_param"."type" IS '参数类型';
 COMMENT ON COLUMN "public"."tb_transcribe_replay_param"."value" IS '参数值';
-
--- ----------------------------
--- Update tb_migration_task_init_global_param
--- ----------------------------
-
-UPDATE "public"."tb_migration_task_init_global_param"
-SET "param_value" = '20',
-    "param_rules" = '[5,100]'
-WHERE "id" = 2;
-
-UPDATE "public"."tb_migration_task_init_global_param"
-SET "param_value" = '100'
-WHERE "id" = 3;
-
-UPDATE "public"."tb_migration_task_init_global_param"
-SET "param_value" = '20',
-    "param_rules" = '[5,100]'
-WHERE "id" = 4;
-
-UPDATE "public"."tb_migration_task_init_global_param"
-SET "param_value" = '20',
-    "param_rules" = '[5,100]'
-WHERE "id" = 8;
-
-UPDATE "public"."tb_migration_task_init_global_param"
-SET "param_value" = '100'
-WHERE "id" = 9;
-
-UPDATE "public"."tb_migration_task_init_global_param"
-SET "param_value" = '20',
-    "param_rules" = '[5,100]'
-WHERE "id" = 10;
 
 -------------------------------------------
 -- ALTER TABLE tb_migration_task_init_global_param
